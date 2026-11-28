@@ -1,0 +1,781 @@
+<title>Guía de Root</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Concepto: un cuaderno de campo sobre el bosque. Mapa de claros como figura central, piezas y dados como material de ilustración. */
+:root{
+  --bg:#EBEFE8; --surface:#F7F9F4; --surface2:#E1E8DC; --fg:#17231C; --muted:#4F6057; --line:#C5D0C0;
+  --accent:#2C6A4C; --on-accent:#FFFFFF;
+  --fox:#C23B2E; --rabbit:#E0B528; --mouse:#E58A2B; --on-suit:#1A1209;
+  --pa:#1F6FB2; --pb:#B8472A; --on-p:#FFFFFF;
+  --f-marq:#C96A1F; --f-eyr:#2D6CB5; --f-all:#3B8A4B; --f-vag:#667080; --f-cul:#A8830F; --f-rio:#2E8A94;
+  --good:#2C7A4B; --warn:#A8670F; --bad:#B03A2E;
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Instrument Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1612; --surface:#16221B; --surface2:#1F3027; --fg:#E7EFE7; --muted:#9FB2A6; --line:#2B3E33;
+    --accent:#6CC39A; --on-accent:#07140D;
+    --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
+    --f-marq:#E8923F; --f-eyr:#6AA3E3; --f-all:#6CC47D; --f-vag:#9AA5B5; --f-cul:#E3C04A; --f-rio:#5FC3CD;
+    --good:#6CC39A; --warn:#E3A84A; --bad:#F08A7C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1612; --surface:#16221B; --surface2:#1F3027; --fg:#E7EFE7; --muted:#9FB2A6; --line:#2B3E33;
+  --accent:#6CC39A; --on-accent:#07140D;
+  --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
+  --f-marq:#E8923F; --f-eyr:#6AA3E3; --f-all:#6CC47D; --f-vag:#9AA5B5; --f-cul:#E3C04A; --f-rio:#5FC3CD;
+  --good:#6CC39A; --warn:#E3A84A; --bad:#F08A7C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--fg);font-weight:500;font-size:.92rem;padding:7px 12px;border-radius:999px;border:1px solid transparent}
+.nav a:hover{background:var(--surface2)}
+
+section{padding-block:56px 8px;scroll-margin-top:60px}
+.sec-head{display:grid;gap:10px;margin-bottom:26px}
+
+/* hero */
+.hero{padding-block:36px 20px;display:grid;gap:28px;grid-template-columns:1.2fr .8fr;align-items:center}
+.hero-art{width:100%;max-width:340px;justify-self:center}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin-top:16px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 16px;min-height:44px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* essentials */
+.ess{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.ess-item{border-top:3px solid var(--accent);padding-top:12px;display:grid;gap:6px}
+.ess-item b{font-family:var(--font-display);font-size:1.15rem}
+.ess-item p{color:var(--muted);font-size:.97rem}
+.two-win{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted)}
+
+/* map lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.map-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.map-box svg{display:block;width:100%;height:auto;max-width:100%}
+.clearing{cursor:pointer}
+.clearing:focus-visible{outline:none}
+.clearing:focus-visible .ring{stroke:var(--accent);stroke-width:5}
+.controls{display:grid;gap:14px}
+.group{display:grid;gap:8px}
+.group .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.info{background:var(--surface2);border-radius:12px;padding:14px;min-height:150px;display:grid;gap:8px;align-content:start}
+.info .t{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.info .calc{font-family:var(--font-mono);font-size:.88rem}
+.info .calc div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.85rem}
+.p-a{background:var(--pa);color:var(--on-p)}
+.p-b{background:var(--pb);color:var(--on-p)}
+.p-none{background:var(--line);color:var(--fg)}
+.msg{min-height:3em;font-size:.95rem}
+.msg.ok{color:var(--good)} .msg.no{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.sw.fox{background:var(--fox);clip-path:polygon(50% 5%,95% 95%,5% 95%)}
+.sw.rabbit{background:var(--rabbit);border-radius:50%}
+.sw.mouse{background:var(--mouse)}
+.sw.bird{background:var(--f-eyr);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.note{font-size:.9rem;color:var(--muted)}
+
+/* turn */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.turn-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.turn-panel ul{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.turn-panel .by-f{display:grid;gap:8px}
+.by-f div{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:.95rem;align-items:start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:7px}
+.cards-info{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cards-info .card h3{font-size:1.05rem}
+
+/* battle */
+.battle{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.field{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.stepper button{font:inherit;font-size:1.2rem;width:44px;height:44px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.stepper button:hover{background:var(--surface2)}
+.stepper output{min-width:34px;text-align:center;font-family:var(--font-mono);font-weight:700}
+.check{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.check input:disabled+span{opacity:.5}
+.dice{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.die{width:76px;height:76px;border-radius:14px;border:2px solid var(--fg);display:grid;place-items:center;font-family:var(--font-mono);font-size:2.4rem;font-weight:700;background:var(--surface)}
+.die small{display:block;font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:-6px}
+.die-wrap{display:grid;gap:6px;justify-items:center}
+.die-lab{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.die.hi{background:var(--pa);color:var(--on-p);border-color:var(--pa)}
+.die.lo{background:var(--pb);color:var(--on-p);border-color:var(--pb)}
+.log{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.log li{padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:.95rem}
+.log li.res{background:var(--fg);color:var(--bg);font-weight:600}
+.empty{color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px}
+
+/* factions */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;border-top:5px solid var(--fc)}
+.fcard svg{width:44px;height:44px;color:var(--fc)}
+.fcard .tag{color:var(--muted);font-size:.95rem}
+.fcard ul{margin:0;padding-left:1.05rem;display:grid;gap:6px;font-size:.95rem}
+.meter{display:flex;gap:4px;align-items:center;font-size:.8rem;color:var(--muted)}
+.meter i{width:18px;height:6px;border-radius:3px;background:var(--line);display:inline-block}
+.meter i.on{background:var(--fc)}
+.quiz{margin-top:30px}
+.q{border:0;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.q legend{font-weight:600;margin-bottom:6px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;min-height:44px}
+.q label:hover{background:var(--surface2)}
+.q input{margin-top:4px;accent-color:var(--accent)}
+.result{margin-top:16px}
+
+/* first game */
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.steps input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.steps input:checked+span{text-decoration:line-through;color:var(--muted)}
+.mistakes{margin:0;padding-left:1.1rem;display:grid;gap:10px}
+
+/* glossary */
+.search{width:100%;max-width:420px;font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);min-height:44px}
+.gloss{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.gloss div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.gloss b{font-family:var(--font-display)}
+.gloss p{color:var(--muted);font-size:.93rem;margin-top:2px}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font-size:.9rem;display:grid;gap:8px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{max-width:240px;order:-1;justify-self:start}
+  .lab,.battle,.first,.turn-panel,.two-win{grid-template-columns:1fr}
+  section{padding-block-start:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#esencial">Lo esencial</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#turno">Turno</a>
+    <a href="#batalla">Batalla</a>
+    <a href="#ejemplos">Ejemplos</a>
+    <a href="#cartas">Cartas</a>
+    <a href="#facciones">Facciones</a>
+    <a href="#partida">Primera partida</a>
+    <a href="#glosario">Glosario</a>
+  </div>
+</nav>
+
+<main>
+<header class="wrap hero">
+  <div>
+    <p class="eyebrow">Guía interactiva para principiantes</p>
+    <h1 style="margin-top:10px">Aprende <span>Root</span> moviendo piezas</h1>
+    <p class="lead">Un juego de guerra y política en un bosque donde cada jugador juega con reglas distintas. Aquí practicas lo básico antes de sentarte a la mesa: dominar claros, resolver una batalla y entender qué hace cada facción.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#mapa">Empezar por el mapa</a>
+      <a class="btn" href="#facciones">¿Qué facción me conviene?</a>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 240 240" role="img" aria-label="Esquema de claros conectados por caminos">
+    <g stroke="var(--muted)" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <line x1="40" y1="50" x2="120" y2="30"/><line x1="120" y1="30" x2="205" y2="70"/>
+      <line x1="40" y1="50" x2="70" y2="130"/><line x1="120" y1="30" x2="130" y2="115"/>
+      <line x1="205" y1="70" x2="130" y2="115"/><line x1="70" y1="130" x2="130" y2="115"/>
+      <line x1="70" y1="130" x2="50" y2="200"/><line x1="130" y1="115" x2="170" y2="190"/>
+      <line x1="50" y1="200" x2="170" y2="190"/><line x1="205" y1="70" x2="195" y2="150"/><line x1="195" y1="150" x2="170" y2="190"/>
+    </g>
+    <g stroke="var(--fg)" stroke-width="3">
+      <circle cx="40" cy="50" r="20" fill="var(--fox)"/><circle cx="120" cy="30" r="20" fill="var(--mouse)"/>
+      <circle cx="205" cy="70" r="20" fill="var(--rabbit)"/><circle cx="70" cy="130" r="20" fill="var(--rabbit)"/>
+      <circle cx="130" cy="115" r="22" fill="var(--fox)"/><circle cx="50" cy="200" r="20" fill="var(--mouse)"/>
+      <circle cx="170" cy="190" r="20" fill="var(--rabbit)"/><circle cx="195" cy="150" r="16" fill="var(--mouse)"/>
+    </g>
+    <circle cx="130" cy="115" r="9" fill="var(--pa)"/><rect x="62" y="122" width="16" height="16" fill="var(--pb)"/>
+    <circle cx="170" cy="190" r="8" fill="var(--pb)"/>
+  </svg>
+</header>
+
+<!-- ESENCIAL -->
+<section id="esencial" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Lo esencial</p>
+    <h2>Qué es Root en un minuto</h2>
+    <p class="lead">Cada jugador lleva una facción con su propio tablero, sus propias acciones y su propia forma de puntuar. Todos comparten el mismo mapa y compiten por llegar primero a 30 puntos.</p>
+  </div>
+  <div class="ess">
+    <div class="ess-item"><b>Un mapa de claros</b><p>El bosque está dividido en claros unidos por caminos. Cada claro tiene un palo (zorro, conejo o ratón) y espacios para construir.</p></div>
+    <div class="ess-item"><b>Piezas y cartas</b><p>Los guerreros pelean, los edificios dan poder y puntos, y las cartas se gastan para construir, fabricar objetos o emboscar.</p></div>
+    <div class="ess-item"><b>Tres fases por turno</b><p>Cada turno pasa por Amanecer, Mañana y Tarde, en ese orden, y luego juega la persona de tu izquierda.</p></div>
+    <div class="ess-item"><b>Asimetría total</b><p>Aprender el juego significa aprender tu facción. Te basta con conocer un poco de las demás para saber qué amenazas esperar.</p></div>
+  </div>
+  <div class="two-win">
+    <div class="card"><h3>Camino 1: 30 puntos</h3><p>Ganas al llegar a 30 puntos de victoria. Si varios llegan a la vez, gana quien tenga el turno.</p></div>
+    <div class="card"><h3>Camino 2: dominancia</h3><p>Desde 10 puntos puedes jugar una carta de dominancia. Dejas de puntuar y ganas si controlas los claros que pide la carta al inicio de tu turno.</p></div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Laboratorio 1</p>
+    <h2>Claros, dominio y movimiento</h2>
+    <p class="lead">Este mapa es un ejemplo reducido. Coloca piezas de dos jugadores y mira quién domina cada claro. Luego prueba el modo Mover para ver cuándo el movimiento está permitido.</p>
+  </div>
+  <div class="lab">
+    <div>
+      <div class="map-box"><svg id="map" viewBox="0 0 360 320" role="group" aria-label="Mapa de ejemplo con diez claros"></svg></div>
+      <div class="legend" aria-label="Leyenda">
+        <span><i class="sw fox"></i>Zorro</span><span><i class="sw rabbit"></i>Conejo</span><span><i class="sw mouse"></i>Ratón</span>
+        <span><i class="sw bird"></i>Pájaro: comodín en cartas</span>
+      </div>
+      <p class="note" style="margin-top:8px">El aro de cada claro toma el color de quien lo domina. Cuadrados: espacios de construcción. Círculos con número: guerreros.</p>
+    </div>
+    <div class="controls">
+      <div class="group"><span class="lbl">Jugador activo</span>
+        <div class="row" id="players">
+          <button class="btn" data-p="A" aria-pressed="true">Jugador A</button>
+          <button class="btn" data-p="B" aria-pressed="false">Jugador B</button>
+        </div>
+      </div>
+      <div class="group"><span class="lbl">Qué hace un toque en un claro</span>
+        <div class="row" id="modes">
+          <button class="btn" data-m="w" aria-pressed="true">+ Guerrero</button>
+          <button class="btn" data-m="b" aria-pressed="false">+ Edificio</button>
+          <button class="btn" data-m="r" aria-pressed="false">Quitar pieza</button>
+          <button class="btn" data-m="m" aria-pressed="false">Mover</button>
+        </div>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <div class="row"><button class="btn" id="reset">Reiniciar ejemplo</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>La regla de dominar</h3>
+    <p>Dominas un claro si tienes más piezas que cada otro jugador, contando guerreros y edificios. Las fichas y peones no cuentan. Si hay empate, nadie domina. Para mover guerreros de un claro a otro conectado, debes dominar el claro de origen o el de destino.</p>
+  </div>
+</section>
+
+<!-- TURNO -->
+<section id="turno" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Ritmo del juego</p>
+    <h2>Un turno, tres fases</h2>
+    <p class="lead">El orden nunca cambia. Lo que cambia es qué hace cada facción dentro de cada fase.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="turn-panel card" id="turnPanel" role="tabpanel"></div>
+  <div class="cards-info">
+    <div class="card"><h3>Palos y pájaros</h3><p>Las cartas son de zorro, conejo o ratón. Las de pájaro sirven como cualquier palo. Se gastan por su palo para construir en claros de ese palo, o para fabricar.</p></div>
+    <div class="card"><h3>Fabricar</h3><p>Activas piezas de fabricación que coincidan con el palo de la carta. Cada pieza se activa una vez por turno. Los objetos fabricados te dan puntos y utilidades.</p></div>
+    <div class="card"><h3>Emboscadas</h3><p>Hay cinco cartas de emboscada. Se pueden gastar como una carta de su palo o jugarse al defender para causar dos golpes de inmediato.</p></div>
+    <div class="card"><h3>Mano limitada</h3><p>Al final del turno no puedes conservar más de cinco cartas. Gasta cartas útiles antes de descartar sin querer.</p></div>
+  </div>
+</section>
+
+<!-- BATALLA -->
+<section id="batalla" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Laboratorio 2</p>
+    <h2>Simulador de batalla</h2>
+    <p class="lead">Se tiran dos dados con valores de 0 a 3. El atacante usa el mayor y el defensor el menor, pero nadie puede causar más golpes que los guerreros que tiene en el claro.</p>
+  </div>
+  <div class="battle">
+    <div>
+      <div class="field"><span>Guerreros del atacante</span>
+        <div class="stepper"><button data-k="atk" data-d="-1" aria-label="Quitar un guerrero atacante">−</button><output id="v-atk">4</output><button data-k="atk" data-d="1" aria-label="Añadir un guerrero atacante">+</button></div></div>
+      <div class="field"><span>Guerreros del defensor</span>
+        <div class="stepper"><button data-k="def" data-d="-1" aria-label="Quitar un guerrero defensor">−</button><output id="v-def">2</output><button data-k="def" data-d="1" aria-label="Añadir un guerrero defensor">+</button></div></div>
+      <div class="field"><span>Edificios del defensor</span>
+        <div class="stepper"><button data-k="bld" data-d="-1" aria-label="Quitar un edificio">−</button><output id="v-bld">1</output><button data-k="bld" data-d="1" aria-label="Añadir un edificio">+</button></div></div>
+      <label class="check"><input type="checkbox" id="amb"><span>El defensor juega una emboscada con el palo del claro</span></label>
+      <label class="check"><input type="checkbox" id="cnt" disabled><span>El atacante responde con otra emboscada</span></label>
+      <div class="row" style="margin-top:16px"><button class="btn primary" id="roll">Tirar dados</button></div>
+    </div>
+    <div>
+      <div class="dice" id="dice" aria-live="polite">
+        <div class="die-wrap"><div class="die" id="d1">?</div><span class="die-lab">Dado 1</span></div>
+        <div class="die-wrap"><div class="die" id="d2">?</div><span class="die-lab">Dado 2</span></div>
+      </div>
+      <ul class="log" id="log"><li class="empty">Ajusta los números y pulsa Tirar dados. Aquí aparece el paso a paso.</li></ul>
+    </div>
+  </div>
+  <div class="cards-info">
+    <div class="card"><h3>Indefenso</h3><p>Si el defensor no tiene guerreros en el claro, el atacante causa un golpe extra.</p></div>
+    <div class="card"><h3>Quién cae primero</h3><p>Cada golpe elimina una pieza enemiga. Los guerreros se retiran antes que edificios y fichas.</p></div>
+    <div class="card"><h3>Puntos por destruir</h3><p>Quitar un edificio o una ficha enemiga da 1 punto a quien lo hace.</p></div>
+    <div class="card"><h3>Excepciones</h3><p>Algunas facciones cambian estas reglas. La Alianza del Bosque, por ejemplo, defiende con guerra de guerrillas y usa el dado mayor.</p></div>
+  </div>
+</section>
+
+<!-- EJEMPLOS -->
+<section id="ejemplos" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Ejemplos guiados</p>
+    <h2>Tres situaciones que verás en la primera partida</h2>
+    <p class="lead">Cada ejemplo trae su dibujo. Úsalos para explicar las reglas a quien se sienta contigo.</p>
+  </div>
+  <div class="fgrid" id="ex"></div>
+</section>
+
+<!-- CARTAS -->
+<section id="cartas" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Mazo compartido</p>
+    <h2>Las cartas del mazo base</h2>
+    <p class="lead">El mazo tiene 54 cartas. Cada carta sirve para gastarla por su palo o para fabricar con ella.</p>
+  </div>
+  <div class="cards-info">
+    <div class="card"><h3>4 palos</h3><p>Conejo, ratón, zorro y pájaro. El pájaro es comodín al gastar cartas, pero si te piden gastar un pájaro, no vale ningún otro palo.</p></div>
+    <div class="card"><h3>5 emboscadas</h3><p>Una de conejo, una de ratón, una de zorro y dos de pájaro. Las de pájaro valen para cualquier claro.</p></div>
+    <div class="card"><h3>4 dominancias</h3><p>Una por palo. No se pueden fabricar. Se gastan por su palo o se activan con 10 puntos o más.</p></div>
+    <div class="card"><h3>Objetos y mejoras</h3><p>Al fabricar, un objeto da puntos y una pieza del suministro. Una mejora se queda en tu área y da un efecto mientras la tengas.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Suministro de objetos</h3><p>Doce piezas junto al mapa: 2 botas, 2 bolsas, 2 espadas, 2 tés, 2 monedas, 1 ballesta y 1 martillo. Si el objeto que quieres no queda en el suministro, no puedes fabricar esa carta.</p></div>
+</section>
+
+<!-- FACCIONES -->
+<section id="facciones" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Cuatro del juego base y dos de la expansión</p>
+    <h2>Facciones</h2>
+    <p class="lead">Cada una ofrece una forma distinta de ganar. La complejidad es orientativa y refleja lo difícil que suele ser explicar y jugar cada una por primera vez.</p>
+  </div>
+  <div class="fgrid" id="fgrid"></div>
+
+  <div class="quiz card">
+    <h3>¿Con cuál empiezo?</h3>
+    <p style="margin-bottom:16px">Cuatro preguntas rápidas. Es solo una sugerencia, cualquier facción se aprende.</p>
+    <form id="quizForm"></form>
+    <div class="row"><button class="btn primary" id="quizGo" type="button">Ver sugerencia</button></div>
+    <div class="result" id="quizOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PRIMERA PARTIDA -->
+<section id="partida" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Antes de jugar</p>
+    <h2>Tu primera partida</h2>
+    <p class="lead">Marca cada paso a medida que lo completas en la mesa.</p>
+  </div>
+  <div class="first">
+    <ul class="steps" id="steps"></ul>
+    <div class="card">
+      <h3>Errores típicos al empezar</h3>
+      <ul class="mistakes">
+        <li>Mover sin comprobar antes quién domina el origen o el destino.</li>
+        <li>Olvidar que los guerreros caen antes que los edificios en una batalla.</li>
+        <li>Atacar a ciegas cuando el defensor puede tener una emboscada.</li>
+        <li>Acumular más de cinco cartas y descartar buenas opciones.</li>
+        <li>Intentar jugar como otra facción en lugar de seguir el tablero de la tuya.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSARIO -->
+<section id="glosario" class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Consulta rápida</p>
+    <h2>Glosario</h2>
+    <p class="note">Términos según el manual en español traducido por Manuel Suffo. Si tu ayuda de juego usa Alba, Día y Noche, son las mismas tres fases.</p>
+  </div>
+  <label for="gq" class="eyebrow">Buscar un término</label>
+  <input class="search" id="gq" type="search" placeholder="Por ejemplo: dominar, emboscada">
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<footer class="wrap">
+  <p>Guía no oficial para aprender, basada en el manual en español traducido por Manuel Suffo. Root es un juego de Cole Wehrle, publicado por Leder Games. Para partidas reales usa siempre el reglamento oficial.</p>
+  <p>Fuentes: <a href="https://cdn.shopify.com/s/files/1/0106/0162/7706/files/Root_Law_of_Root_09082021.pdf" target="_blank" rel="noopener">The Law of Root</a> (reglamento oficial) y <a href="https://ledergames.com" target="_blank" rel="noopener">Leder Games</a>.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS='http://www.w3.org/2000/svg';
+
+  /* ---------- MAPA ---------- */
+  var SUITS={fox:{n:'Zorro',c:'var(--fox)'},rabbit:{n:'Conejo',c:'var(--rabbit)'},mouse:{n:'Ratón',c:'var(--mouse)'}};
+  var C=[
+    {id:1,x:50,y:40,s:'fox',k:2},{id:2,x:160,y:30,s:'mouse',k:1},{id:3,x:292,y:45,s:'rabbit',k:2},
+    {id:4,x:95,y:120,s:'rabbit',k:2},{id:5,x:215,y:112,s:'fox',k:1},{id:6,x:318,y:150,s:'mouse',k:2},
+    {id:7,x:40,y:200,s:'mouse',k:1},{id:8,x:140,y:205,s:'fox',k:2},{id:9,x:250,y:210,s:'rabbit',k:2},
+    {id:10,x:312,y:262,s:'fox',k:1}
+  ];
+  var E=[[1,2],[2,3],[1,4],[2,4],[2,5],[3,5],[3,6],[4,5],[4,7],[4,8],[5,8],[5,9],[5,6],[6,9],[6,10],[7,8],[8,9],[9,10]];
+  var byId={};C.forEach(function(c){byId[c.id]=c});
+  var nb={};C.forEach(function(c){nb[c.id]=[]});
+  E.forEach(function(e){nb[e[0]].push(e[1]);nb[e[1]].push(e[0])});
+  var NAME={A:'Jugador A',B:'Jugador B'};
+  var st,cur='A',mode='w',sel=null,focus=null;
+
+  function fresh(){
+    st={};C.forEach(function(c){st[c.id]={w:{A:0,B:0},b:{A:0,B:0}}});
+    st[1].w.A=4;st[1].b.A=1;st[4].w.A=1;st[4].w.B=1;st[5].w.A=2;st[5].w.B=2;
+    st[8].w.B=3;st[8].b.B=1;st[9].w.B=2;st[6].w.A=1;
+    sel=null;focus=null;
+  }
+  function pcs(id,p){return st[id].w[p]+st[id].b[p]}
+  function ruler(id){var a=pcs(id,'A'),b=pcs(id,'B');return a>b?'A':(b>a?'B':null)}
+  function pc(p){return p==='A'?'var(--pa)':'var(--pb)'}
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+
+  function drawMap(){
+    var svg=$('#map');svg.innerHTML='';
+    var g=el('g',{stroke:'var(--muted)','stroke-width':'3','stroke-linecap':'round',opacity:'.55'});
+    E.forEach(function(e){var a=byId[e[0]],b=byId[e[1]];g.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y}))});
+    svg.appendChild(g);
+    C.forEach(function(c){
+      var grp=el('g',{'class':'clearing',tabindex:'0',role:'button','data-id':c.id,'aria-label':'Claro '+c.id+', '+SUITS[c.s].n});
+      var r=ruler(c.id);
+      grp.appendChild(el('circle',{cx:c.x,cy:c.y,r:27,fill:SUITS[c.s].c,'fill-opacity':'.28'}));
+      var isNb=sel&&nb[sel].indexOf(c.id)>-1;
+      grp.appendChild(el('circle',{'class':'ring',cx:c.x,cy:c.y,r:27,fill:'none',stroke:r?pc(r):'var(--line)','stroke-width':r?'5':'3'}));
+      if(sel===c.id)grp.appendChild(el('circle',{cx:c.x,cy:c.y,r:34,fill:'none',stroke:'var(--accent)','stroke-width':'3','stroke-dasharray':'5 4'}));
+      else if(isNb)grp.appendChild(el('circle',{cx:c.x,cy:c.y,r:33,fill:'none',stroke:'var(--accent)','stroke-width':'2','stroke-dasharray':'2 4'}));
+      /* palo */
+      var sy=c.y-10;
+      if(c.s==='fox')grp.appendChild(el('polygon',{points:[c.x,sy-7,c.x+7,sy+6,c.x-7,sy+6].join(' '),fill:SUITS[c.s].c}));
+      else if(c.s==='rabbit')grp.appendChild(el('circle',{cx:c.x,cy:sy,r:6.5,fill:SUITS[c.s].c}));
+      else grp.appendChild(el('rect',{x:c.x-6,y:sy-6,width:12,height:12,fill:SUITS[c.s].c}));
+      /* edificios */
+      var owners=[];for(var i=0;i<st[c.id].b.A;i++)owners.push('A');for(i=0;i<st[c.id].b.B;i++)owners.push('B');
+      var w=c.k*13-3,x0=c.x-w/2;
+      for(i=0;i<c.k;i++){
+        var o=owners[i];
+        grp.appendChild(el('rect',{x:x0+i*13,y:c.y+4,width:10,height:10,rx:2,fill:o?pc(o):'none',stroke:o?'var(--fg)':'var(--muted)','stroke-width':'1.5','stroke-dasharray':o?'0':'2 2'}));
+      }
+      /* guerreros */
+      ['A','B'].forEach(function(p,idx){
+        var n=st[c.id].w[p];if(!n)return;
+        var cx=c.x+(idx?14:-14),cy=c.y+38;
+        grp.appendChild(el('circle',{cx:cx,cy:cy,r:10,fill:pc(p),stroke:'var(--fg)','stroke-width':'1.5'}));
+        grp.appendChild(el('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':'12','font-weight':'700','font-family':'JetBrains Mono, monospace',fill:'var(--on-p)'},n));
+      });
+      /* número */
+      grp.appendChild(el('text',{x:c.x+22,y:c.y-22,'font-size':'11','font-weight':'600',fill:'var(--muted)','text-anchor':'middle'},c.id));
+      svg.appendChild(grp);
+    });
+  }
+
+  function badge(r){return r?'<span class="pill p-'+r.toLowerCase()+'">'+NAME[r]+'</span>':'<span class="pill p-none">Nadie</span>'}
+  function drawInfo(){
+    var box=$('#info');
+    if(!focus){box.innerHTML='<div class="t">Toca un claro</div><p class="note">Verás cuántas piezas tiene cada jugador y quién lo domina.</p>';return}
+    var c=byId[focus],s=st[focus];
+    var h='<div class="t">Claro '+c.id+' · '+SUITS[c.s].n+' · '+c.k+(c.k>1?' espacios':' espacio')+'</div><div class="calc">';
+    ['A','B'].forEach(function(p){
+      h+='<div><span class="pill p-'+p.toLowerCase()+'">'+NAME[p]+'</span>'+s.w[p]+' guerr. + '+s.b[p]+' edif. = <b>'+(s.w[p]+s.b[p])+'</b></div>';
+    });
+    h+='</div><div>Domina: '+badge(ruler(focus))+'</div>';
+    box.innerHTML=h;
+  }
+  function msg(t,ok){var m=$('#msg');m.textContent=t||'';m.className='msg'+(t?(ok?' ok':' no'):'')}
+  function refresh(){drawMap();drawInfo()}
+
+  function act(id){
+    var s=st[id],c=byId[id];focus=id;
+    if(mode==='w'){
+      if(s.w[cur]>=12){msg('Ya hay muchos guerreros en este claro.',false)}
+      else{s.w[cur]++;msg(NAME[cur]+' coloca un guerrero en el claro '+id+'.',true)}
+    }else if(mode==='b'){
+      if(s.b.A+s.b.B>=c.k){msg('No quedan espacios de construcción en este claro.',false)}
+      else{s.b[cur]++;msg(NAME[cur]+' construye en el claro '+id+'.',true)}
+    }else if(mode==='r'){
+      if(s.w[cur]>0){s.w[cur]--;msg('Se quita un guerrero de '+NAME[cur]+'.',true)}
+      else if(s.b[cur]>0){s.b[cur]--;msg('Se quita un edificio de '+NAME[cur]+'.',true)}
+      else msg(NAME[cur]+' no tiene piezas aquí.',false);
+    }else{
+      if(sel===null){
+        if(s.w[cur]>0){sel=id;msg('Elige un claro unido por un camino (aro punteado).',true)}
+        else msg(NAME[cur]+' no tiene guerreros en el claro '+id+'.',false);
+      }else if(sel===id){sel=null;msg('Movimiento cancelado.',true)}
+      else if(nb[sel].indexOf(id)<0){msg('Esos claros no están conectados por un camino.',false)}
+      else{
+        var from=sel;
+        if(ruler(from)===cur||ruler(id)===cur){
+          var n=st[from].w[cur];st[from].w[cur]=0;st[id].w[cur]+=n;
+          msg(NAME[cur]+' mueve '+n+(n>1?' guerreros':' guerrero')+' del claro '+from+' al '+id+'. En el juego eliges cuántos mover.',true);
+        }else{
+          msg('No se puede: '+NAME[cur]+' no domina ni el claro '+from+' ni el '+id+'.',false);
+        }
+        sel=null;
+      }
+    }
+    refresh();
+  }
+  $('#map').addEventListener('click',function(e){var g=e.target.closest('.clearing');if(g)act(+g.getAttribute('data-id'))});
+  $('#map').addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest('.clearing');if(g){e.preventDefault();act(+g.getAttribute('data-id'));var id=g.getAttribute('data-id');var n=$('.clearing[data-id="'+id+'"]');if(n)n.focus()}
+  });
+  $('#players').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-p');sel=null;
+    $$('#players .btn').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});msg('');refresh();
+  });
+  $('#modes').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');sel=null;
+    $$('#modes .btn').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    msg(mode==='m'?'Toca un claro con guerreros del jugador activo para elegir el origen.':'');refresh();
+  });
+  $('#reset').addEventListener('click',function(){fresh();msg('Ejemplo reiniciado.',true);refresh()});
+  fresh();refresh();
+
+  /* ---------- TURNO ---------- */
+  var PHASES=[
+    {k:'Amanecer',es:'Birdsong',gen:['Es la fase de preparación.','Aquí ocurren efectos al inicio del turno, como ganar o activar recursos.','Si tienes una carta de dominancia en juego, compruebas ahora si ganas.'],
+     f:[['var(--f-marq)','Marquesa de Gato: coloca madera en sus aserraderos.'],['var(--f-eyr)','Dinastías del Nido del Águila: añade cartas a su Decreto.'],['var(--f-all)','Alianza de la Tierra de los Bosques: puede lanzar revueltas y extender simpatía.'],['var(--f-vag)','Vagabundo: recupera objetos agotados.']]},
+    {k:'Mañana',es:'Daylight',gen:['Es la fase principal.','Primero se fabrica con las piezas activadas y las cartas del palo correcto.','Después se realizan las acciones propias de tu facción: mover, batallar, construir o reclutar.'],
+     f:[['var(--f-marq)','Marquesa de Gato: realiza hasta tres acciones con cartas.'],['var(--f-eyr)','Dinastías del Nido del Águila: debe resolver todo el Decreto, de izquierda a derecha.'],['var(--f-all)','Alianza de la Tierra de los Bosques: moviliza cartas y recluta.'],['var(--f-vag)','Vagabundo: gasta objetos para moverse, explorar o batallar.']]},
+    {k:'Tarde',es:'Evening',gen:['Es la fase de cierre.','Se puntúa según lo que haya en el tablero, se roba al menos una carta y se descarta hasta tener cinco.'],
+     f:[['var(--f-marq)','Marquesa de Gato: roba cartas según sus reclutadores.'],['var(--f-eyr)','Dinastías del Nido del Águila: puntúa según sus nidos en el mapa.'],['var(--f-all)','Alianza de la Tierra de los Bosques: sus oficiales realizan acciones militares.'],['var(--f-vag)','Vagabundo: puede descansar para recuperar objetos.']]}
+  ];
+  var tabs=$('#tabs'),panel=$('#turnPanel'),tcur=0;
+  function drawTurn(){
+    tabs.innerHTML='';
+    PHASES.forEach(function(p,i){
+      var b=document.createElement('button');b.className='btn';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===tcur?'true':'false');
+      b.textContent=(i+1)+'. '+p.k+' · '+p.es;b.addEventListener('click',function(){tcur=i;drawTurn()});tabs.appendChild(b);
+    });
+    var p=PHASES[tcur];
+    var h='<div><h3 style="margin-bottom:10px">'+p.k+'</h3><ul>'+p.gen.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+    h+='<div><h3 style="margin-bottom:10px">Ejemplos por facción</h3><div class="by-f">'+p.f.map(function(f){return '<div><span class="dot" style="background:'+f[0]+'"></span><span>'+f[1]+'</span></div>'}).join('')+'</div></div>';
+    panel.innerHTML=h;
+  }
+  drawTurn();
+
+  /* ---------- BATALLA ---------- */
+  var bs={atk:4,def:2,bld:1},LIM={atk:[1,10],def:[0,10],bld:[0,3]};
+  $$('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d');
+    bs[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],bs[k]+d));$('#v-'+k).textContent=bs[k];
+  })});
+  $('#amb').addEventListener('change',function(){var c=$('#cnt');c.disabled=!this.checked;if(!this.checked)c.checked=false});
+  function die(){return Math.floor(Math.random()*4)}
+  function plural(n,a,b){return n+' '+(n===1?a:b)}
+  var rolling=false;
+  function resolve(r1,r2){
+    var a=bs.atk,d=bs.def,bld=bs.bld,log=[],amb=$('#amb').checked,cnt=$('#cnt').checked;
+    if(amb&&!cnt){
+      var lost=Math.min(2,a);a-=lost;
+      log.push('Emboscada del defensor: el atacante pierde '+plural(lost,'guerrero','guerreros')+' antes de tirar. Le quedan '+a+'.');
+      if(a<=0){log.push('El atacante se queda sin guerreros y la batalla termina sin tirada.');log.push('Resultado: el defensor conserva '+plural(d,'guerrero','guerreros')+' y '+plural(bld,'edificio','edificios')+'.');return {log:log,roll:false}}
+    }else if(amb&&cnt){
+      log.push('El defensor emboscó, pero el atacante responde con otra emboscada y la cancela.');
+    }
+    var hi=Math.max(r1,r2),lo=Math.min(r1,r2);
+    var ah=Math.min(hi,a),dh=Math.min(lo,d);
+    log.push('El atacante usa el dado mayor ('+hi+'). Tiene '+plural(a,'guerrero','guerreros')+', así que causa '+plural(ah,'golpe','golpes')+'.');
+    log.push('El defensor usa el dado menor ('+lo+'). Tiene '+plural(d,'guerrero','guerreros')+', así que causa '+plural(dh,'golpe','golpes')+'.');
+    var extra=0;
+    if(d===0){extra=1;log.push('El defensor no tiene guerreros: está indefenso y recibe 1 golpe extra.')}
+    var total=ah+extra,wl=Math.min(d,total),bl=Math.min(bld,total-wl),al=Math.min(a,dh);
+    var line='Golpes al defensor: '+total+'. Pierde '+plural(wl,'guerrero','guerreros');
+    if(bl>0)line+=' y '+plural(bl,'edificio','edificios');
+    log.push(line+'.');
+    if(total>wl+bl&&total>0)log.push('Los golpes sobrantes se pierden: ya no hay más piezas que quitar.');
+    var res='Resultado: atacante con '+(a-al)+' guerr.; defensor con '+(d-wl)+' guerr. y '+(bld-bl)+' edif.';
+    if(bl>0)res+='. El atacante gana '+bl+' '+(bl===1?'punto':'puntos')+' por destruir.';
+    log.push(res);
+    return {log:log,roll:true,res:res};
+  }
+  function showLog(log){
+    var ul=$('#log');ul.innerHTML='';
+    log.forEach(function(t,i){var li=document.createElement('li');li.textContent=t;if(i===log.length-1)li.className='res';ul.appendChild(li)});
+  }
+  function paint(r1,r2){
+    var d1=$('#d1'),d2=$('#d2');d1.textContent=r1;d2.textContent=r2;
+    d1.className='die';d2.className='die';
+  }
+  $('#roll').addEventListener('click',function(){
+    if(rolling)return;rolling=true;
+    var r1=die(),r2=die(),n=reduce?0:9,i=0;
+    var btn=this;btn.disabled=true;
+    function tick(){
+      if(i<n){paint(die(),die());i++;setTimeout(tick,60)}
+      else{
+        paint(r1,r2);
+        var out=resolve(r1,r2);
+        if(out.roll){
+          var hiEl=r1>=r2?$('#d1'):$('#d2'),loEl=r1>=r2?$('#d2'):$('#d1');
+          hiEl.classList.add('hi');loEl.classList.add('lo');
+          if(r1===r2){$('#d1').className='die hi';$('#d2').className='die lo'}
+        }else{$('#d1').textContent='–';$('#d2').textContent='–'}
+        showLog(out.log);rolling=false;btn.disabled=false;
+      }
+    }
+    tick();
+  });
+
+  /* ---------- FACCIONES ---------- */
+  var GLYPH={
+    marq:'<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="currentColor"/><circle cx="24" cy="24" r="8" fill="var(--surface)"/></svg>',
+    eyr:'<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,16 24,6 42,16"/><polyline points="6,28 24,18 42,28"/><polyline points="6,40 24,30 42,40"/></g></svg>',
+    all:'<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="9"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>',
+    cul:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L44 40 L4 40 Z" fill="currentColor"/><circle cx="24" cy="28" r="6" fill="var(--surface)"/></svg>',
+    rio:'<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M4 16 Q14 6 24 16 T44 16"/><path d="M4 32 Q14 22 24 32 T44 32"/></g></svg>',
+    vag:'<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,3 45,24 24,45 3,24" fill="currentColor"/><circle cx="24" cy="24" r="6" fill="var(--surface)"/></svg>'
+  };
+  var F=[
+    {id:'marq',n:'Marquesa de Gato',t:'El imperio industrial',c:'var(--f-marq)',lv:1,
+     b:['Construye aserraderos, talleres y reclutadores, y necesita madera para hacerlo.','Domina muchos claros y tiene mucha presencia militar.','Puntúa al construir, con valores que crecen con cada edificio del mismo tipo.'],
+     tip:'Cuida que tu madera llegue a donde quieres construir.'},
+    {id:'eyr',n:'Dinastías del Nido del Águila',t:'La burocracia del Decreto',c:'var(--f-eyr)',lv:2,
+     b:['Cada turno añade cartas a su Decreto: Reclutar, Mover, Batalla o Construir.','Debe cumplir todo el Decreto; si no puede, cae en turbulencia y pierde puntos.','Puntúa en la Tarde según los nidos que tenga en el mapa.'],
+     tip:'No te comprometas con acciones que no podrás cumplir.'},
+    {id:'all',n:'Alianza de la Tierra de los Bosques',t:'La insurgencia',c:'var(--f-all)',lv:3,
+     b:['Reúne simpatizantes con cartas y coloca fichas de simpatía.','Las revueltas crean bases y las bases dan oficiales con acciones militares.','Defiende con guerra de guerrillas: el dado mayor es suyo al defender.'],
+     tip:'Empieza discreta y crece sin llamar la atención.'},
+    {id:'vag',n:'Vagabundo',t:'El explorador solitario',c:'var(--f-vag)',lv:3,
+     b:['Su peón no es un guerrero y no se puede eliminar.','Actúa agotando objetos y puede moverse sin importar quién domina un claro.','Puntúa explorando, completando misiones y cultivando relaciones con otras facciones.'],
+     tip:'Escoge bien con quién te llevas bien: define tus puntos y tus enemigos.'}
+    ,{id:'cul',n:'Culto del Lagarto',t:'Expansión Riverfolk: los parias del bosque',c:'var(--f-cul)',lv:3,
+     b:['Gobierna claros con jardines y puntúa construyéndolos.','Revela cartas para hacer rituales: sacrificar, reclutar, construir y puntuar.','Sus guerreros eliminados al defender se convierten en acólitos para conspiraciones.'],
+     tip:'Cuida tus jardines: perder uno te obliga a descartar una carta al azar.'},
+    {id:'rio',n:'Compañía de la Gente del Río',t:'Expansión Riverfolk: los mercaderes',c:'var(--f-rio)',lv:3,
+     b:['Vende servicios a los demás jugadores y se mueve por los ríos.','Compromete y gasta fondos para mover, batallar, fabricar o coger cartas.','Puntúa con puestos comerciales y con dividendos según sus fondos.'],
+     tip:'Pon precios que otros quieran pagar, o nadie te contratará.'}
+  ];
+  var fg=$('#fgrid');
+  F.forEach(function(f){
+    var m='';for(var i=1;i<=3;i++)m+='<i class="'+(i<=f.lv?'on':'')+'"></i>';
+    var d=document.createElement('article');d.className='fcard';d.style.setProperty('--fc',f.c);
+    d.innerHTML=GLYPH[f.id]+'<div><h3>'+f.n+'</h3><p class="tag">'+f.t+'</p></div><div class="meter" aria-label="Complejidad '+f.lv+' de 3">'+m+'<span style="margin-left:6px">Complejidad</span></div><ul>'+f.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="note"><b>Consejo:</b> '+f.tip+'</p>';
+    fg.appendChild(d);
+  });
+
+  var QZ=[
+    {q:'¿Cómo te gusta construir tu plan?',o:[['Una máquina que crece paso a paso','marq'],['Una lista de tareas que debo cumplir','eyr'],['Una trampa que espera el momento justo','all'],['Sobre la marcha, sin atarme a nadie','vag']]},
+    {q:'Cuando alguien te amenaza, prefieres…',o:[['Responder con más tropas','marq'],['Mantener el rumbo y ajustar el plan','eyr'],['Desaparecer y volver más fuerte','all'],['Cambiar de aliado','vag']]},
+    {q:'¿Qué te hace disfrutar más una partida?',o:[['Ver mi territorio crecer','marq'],['Un plan que sale perfecto','eyr'],['Una remontada inesperada','all'],['Descubrir cada rincón del mapa','vag']]},
+    {q:'¿Cuánta complejidad quieres en tu primera partida?',o:[['Poca, quiero entenderlo ya','marq'],['Media, con alguna restricción','eyr'],['Alta, me gustan los retos','all'],['Alta, y quiero jugar a mi aire','vag']]}
+  ];
+  var qf=$('#quizForm');
+  QZ.forEach(function(q,i){
+    var fs=document.createElement('fieldset');fs.className='q';
+    fs.innerHTML='<legend>'+(i+1)+'. '+q.q+'</legend>'+q.o.map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+o[1]+'"><span>'+o[0]+'</span></label>'}).join('');
+    qf.appendChild(fs);
+  });
+  $('#quizGo').addEventListener('click',function(){
+    var sc={marq:0,eyr:0,all:0,vag:0},n=0;
+    QZ.forEach(function(q,i){var r=$('input[name="q'+i+'"]:checked');if(r){sc[r.value]++;n++}});
+    var out=$('#quizOut');
+    if(n<QZ.length){out.innerHTML='<p class="note">Responde las cuatro preguntas para ver tu sugerencia.</p>';return}
+    var best=F[0];F.forEach(function(f){if(sc[f.id]>sc[best.id])best=f});
+    out.innerHTML='<div class="fcard" style="--fc:'+best.c+'">'+GLYPH[best.id]+'<div><h3>Te sugerimos: '+best.n+'</h3><p class="tag">'+best.t+'</p></div><ul>'+best.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+  });
+
+  /* ---------- PRIMERA PARTIDA ---------- */
+  var STEPS=[
+    'Reparte las facciones. Si es la primera vez para alguien, evita darle la Alianza o el Vagabundo.',
+    'Cada jugador roba tres cartas y coloca su marcador de puntos en 0.',
+    'Cada facción hace su preparación propia siguiendo su tablero.',
+    'Practiquen una batalla con los dados antes del primer ataque real.',
+    'Recuerden el orden de cada turno: Amanecer, Mañana y Tarde.',
+    'Gana quien llegue a 30 puntos. Si varios llegan a la vez, gana quien tenga el turno.'
+  ];
+  var KEY='guia-root-pasos',saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){saved=[]}
+  var sl=$('#steps');
+  STEPS.forEach(function(t,i){
+    var li=document.createElement('li');
+    li.innerHTML='<label><input type="checkbox" id="s'+i+'"><span>'+t+'</span></label>';
+    var inp=$('input',li);inp.checked=saved.indexOf(i)>-1;
+    inp.addEventListener('change',function(){
+      var cur=STEPS.map(function(_,k){return $('#s'+k).checked?k:-1}).filter(function(k){return k>-1});
+      try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(e){}
+    });
+    sl.appendChild(li);
+  });
+
+  /* ---------- GLOSARIO ---------- */
+  var G=[
+    ['Claro','Cada zona del mapa donde se colocan piezas. Tiene un palo y un número de espacios de construcción.'],
+    ['Camino','Línea que une dos claros. Solo puedes moverte entre claros conectados por un camino.'],
+    ['Bosque','Zona del mapa rodeada por caminos y claros. Sirve sobre todo al Vagabundo.'],
+    ['Guerrero','Pieza de combate básica. Se elimina antes que los edificios cuando recibe golpes.'],
+    ['Edificio','Pieza que ocupa un espacio de un claro. Cuenta para dominar y da poder y puntos.'],
+    ['Ficha','Pieza que no es guerrero ni edificio, como la madera o la simpatía. No cuenta para dominar.'],
+    ['Dominar','Tener más guerreros y edificios que cada otro jugador en un claro.'],
+    ['Palo','Zorro, conejo o ratón. Los claros y las cartas tienen palo.'],
+    ['Pájaro','Palo comodín: una carta de pájaro puede gastarse como cualquier palo.'],
+    ['Fabricar','Gastar una carta con piezas de fabricación activadas para obtener un objeto o un efecto.'],
+    ['Emboscada','Carta que se juega al defender para causar dos golpes antes de tirar los dados.'],
+    ['Indefenso','Estado de un defensor sin guerreros en el claro. El atacante causa un golpe extra.'],
+    ['Amanecer','Primera fase del turno (Birdsong en inglés): preparación.'],
+    ['Mañana','Segunda fase del turno (Daylight): fabricar y actuar.'],
+    ['Tarde','Tercera fase del turno (Evening): puntuar, coger cartas y descartar.'],
+    ['Dominancia','Cartas especiales que permiten ganar por control de claros a partir de 10 puntos.'],
+    ['Decreto','Mecánica de Dinastías del Nido del Águila: lista de acciones obligatorias que debe cumplir cada turno.'],
+    ['Simpatía','Fichas de la Alianza de la Tierra de los Bosques que extienden su influencia y habilitan sus revueltas.']
+  ];
+  function drawGloss(q){
+    var box=$('#gloss'),x=(q||'').trim().toLowerCase();box.innerHTML='';
+    var r=G.filter(function(g){return !x||g[0].toLowerCase().indexOf(x)>-1||g[1].toLowerCase().indexOf(x)>-1});
+    if(!r.length){box.innerHTML='<p class="note">No hay términos que coincidan.</p>';return}
+    r.forEach(function(g){var d=document.createElement('div');d.innerHTML='<b></b><p></p>';$('b',d).textContent=g[0];$('p',d).textContent=g[1];box.appendChild(d)});
+  }
+  $('#gq').addEventListener('input',function(){drawGloss(this.value)});
+  drawGloss('');
+  /* ---------- EJEMPLOS ---------- */
+  function cl(x,y,col,ring){return '<circle cx="'+x+'" cy="'+y+'" r="30" fill="'+col+'" fill-opacity=".3" stroke="'+(ring||'var(--line)')+'" stroke-width="'+(ring?5:3)+'"/>'}
+  function wr(x,y,col,n){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+col+'" stroke="var(--fg)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" font-family="JetBrains Mono,monospace" fill="var(--on-p)">'+n+'</text>'}
+  function ar(x1,y1,x2,y2,bad){var c=bad?'var(--bad)':'var(--good)';return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="'+(bad?'6 6':'0')+'"/>'+(bad?'<text x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2-6)+'" text-anchor="middle" font-size="22" font-weight="700" fill="var(--bad)">✕</text>':'')}
+  function tx(x,y,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+t+'</text>'}
+  var EX=[
+   {t:'Mover: quién puede salir',
+    svg:'<svg viewBox="0 0 320 150" role="img" aria-label="Dos movimientos: uno bloqueado y otro permitido">'+cl(50,60,'var(--rabbit)')+wr(50,60,'var(--pa)',2)+wr(80,90,'var(--pb)',3)+cl(160,60,'var(--fox)')+wr(160,60,'var(--pb)',2)+cl(270,60,'var(--mouse)','var(--pa)')+wr(270,60,'var(--pa)',1)+ar(82,45,128,45,true)+ar(190,70,238,70,false)+tx(50,115,'Origen: no gobierna')+tx(160,115,'Rival gobierna')+tx(270,115,'Gobierna el destino')+'</svg>',
+    steps:['Para mover debes gobernar el claro de origen, el de destino o ambos.','Gobierna quien tiene más guerreros y edificios sumados. Las fichas no cuentan.','En el dibujo, el jugador azul no puede salir del claro de la izquierda porque no gobierna ni origen ni destino. Sí puede mover a su claro de la derecha porque lo gobierna.']},
+   {t:'Batalla sin emboscada',
+    svg:'<svg viewBox="0 0 320 150" role="img" aria-label="Ataque con dados 3 y 0">'+cl(160,70,'var(--fox)')+wr(130,75,'var(--pa)',2)+wr(190,75,'var(--pb)',2)+'<rect x="145" y="45" width="30" height="16" rx="3" fill="var(--pb)" stroke="var(--fg)"/>'+tx(55,50,'Dados:')+'<rect x="28" y="58" width="30" height="30" rx="6" fill="var(--pa)"/><text x="43" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="var(--on-p)">3</text><rect x="64" y="58" width="30" height="30" rx="6" fill="var(--pb)"/><text x="79" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="var(--on-p)">0</text>'+tx(160,130,'Atacante azul: 2 guerreros, 2 golpes')+'</svg>',
+    steps:['El atacante usa el dado mayor (3) y el defensor el menor (0).','Nadie puede causar más golpes que guerreros tiene en el claro. Con 2 guerreros, el atacante causa 2.','Los dos guerreros rivales caen, y el atacante anota 1 punto si quita una ficha o edificio.']},
+   {t:'Emboscada del defensor',
+    svg:'<svg viewBox="0 0 320 150" role="img" aria-label="Emboscada que elimina guerreros del atacante">'+cl(160,70,'var(--mouse)')+wr(130,75,'var(--pa)',2)+wr(190,75,'var(--pb)',2)+'<path d="M105 50 l-18 -18 M115 40 l-18 -18" stroke="var(--bad)" stroke-width="4"/>'+tx(160,130,'Emboscada: 2 golpes antes de los dados')+'</svg>',
+    steps:['Antes de los dados, el defensor puede jugar una emboscada que coincida con el palo del claro. Las de pájaro valen para todos.','Causa 2 golpes de inmediato, aunque esté indefenso.','El atacante la cancela si juega otra emboscada del mismo palo. Si la emboscada elimina a todos sus guerreros, la batalla termina.']}
+  ];
+  var exb=$('#ex');
+  EX.forEach(function(e){
+    var d=document.createElement('article');d.className='fcard';d.style.setProperty('--fc','var(--accent)');
+    d.innerHTML='<h3>'+e.t+'</h3>'+e.svg+'<ul>'+e.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    exb.appendChild(d);
+  });
+  $$('#ex svg').forEach(function(v){v.style.cssText='width:100%;height:auto;max-width:100%;background:var(--surface2);border-radius:10px'});
+})();
+</script>
