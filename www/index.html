@@ -7,7 +7,7 @@
   --bg:#EBEFE8; --surface:#F7F9F4; --surface2:#E1E8DC; --fg:#17231C; --muted:#4F6057; --line:#C5D0C0;
   --accent:#2C6A4C; --on-accent:#FFFFFF;
   --fox:#C23B2E; --rabbit:#E0B528; --mouse:#E58A2B; --on-suit:#1A1209;
-  --pa:#1F6FB2; --pb:#B8472A; --on-p:#FFFFFF;
+  --atk:#1F6FB2; --def:#B8472A; --pa:#1F6FB2; --pb:#B8472A; --on-p:#FFFFFF;
   --f-marq:#C96A1F; --f-eyr:#2D6CB5; --f-all:#3B8A4B; --f-vag:#667080; --f-cul:#A8830F; --f-rio:#2E8A94;
   --good:#2C7A4B; --warn:#A8670F; --bad:#B03A2E;
   --font-display:'Bricolage Grotesque',system-ui,sans-serif;
@@ -18,7 +18,7 @@
   :root:not([data-theme="light"]){
     --bg:#0E1612; --surface:#16221B; --surface2:#1F3027; --fg:#E7EFE7; --muted:#9FB2A6; --line:#2B3E33;
     --accent:#6CC39A; --on-accent:#07140D;
-    --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
+    --atk:#5AA8E8; --def:#F08A63; --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
     --f-marq:#E8923F; --f-eyr:#6AA3E3; --f-all:#6CC47D; --f-vag:#9AA5B5; --f-cul:#E3C04A; --f-rio:#5FC3CD;
     --good:#6CC39A; --warn:#E3A84A; --bad:#F08A7C;
     color-scheme:dark;
@@ -27,7 +27,7 @@
 :root[data-theme="dark"]{
   --bg:#0E1612; --surface:#16221B; --surface2:#1F3027; --fg:#E7EFE7; --muted:#9FB2A6; --line:#2B3E33;
   --accent:#6CC39A; --on-accent:#07140D;
-  --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
+  --atk:#5AA8E8; --def:#F08A63; --pa:#5AA8E8; --pb:#F08A63; --on-p:#07140D;
   --f-marq:#E8923F; --f-eyr:#6AA3E3; --f-all:#6CC47D; --f-vag:#9AA5B5; --f-cul:#E3C04A; --f-rio:#5FC3CD;
   --good:#6CC39A; --warn:#E3A84A; --bad:#F08A7C;
   color-scheme:dark;
@@ -182,6 +182,46 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-block:26px 40px;
   section{padding-block-start:44px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* dados */
+.dx .stage{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 12px;display:grid;gap:16px}
+.dx .dice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dx .dwrap{display:grid;justify-items:center;gap:8px}
+.dx .die{width:min(38vw,150px);aspect-ratio:1;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:clamp(3rem,16vw,5rem);color:var(--on-p)}
+.dx .die svg{grid-area:1/1;width:100%;height:100%}
+.dx .die span{grid-area:1/1;position:relative}
+.dx .die.rolling{animation:dxshake .12s infinite}
+@keyframes dxshake{0%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4px)}100%{transform:rotate(-6deg) translateY(0)}}
+.dx .tag{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.dx .big{width:100%;font:inherit;font-weight:700;font-size:1.25rem;min-height:60px;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.dx .big:disabled{opacity:.7}
+.dx .res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dx .box{border-radius:14px;padding:14px;background:var(--surface2);display:grid;gap:2px;border-left:6px solid var(--line)}
+.dx .box.a{border-left-color:var(--atk)} .box.d{border-left-color:var(--def)}
+.dx .box .n{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1}
+.dx .box .l{font-size:.85rem;color:var(--muted)}
+.dx .msg{min-height:3em;color:var(--muted);font-size:.95rem}
+.dx .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px}
+.dx .card h2{font-family:var(--font-display);font-size:1.1rem;margin:0 0 6px}
+.dx .field{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:48px}
+.dx .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.dx .step button{font:inherit;font-size:1.3rem;width:46px;height:46px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.dx .step button:hover{background:var(--surface2)}
+.dx .step output{min-width:36px;text-align:center;font-family:var(--font-mono);font-weight:700}
+.dx .opt{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.dx .opt input{width:22px;height:22px;accent-color:var(--accent)}
+.dx .hint{font-size:.88rem;color:var(--muted);margin:0}
+.dx .hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dx .hist li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:.92rem}
+.dx .hist .dd{font-family:var(--font-mono);font-weight:700}
+.dx .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dx .clear{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;justify-self:start;margin-top:8px}
+.dx .die{border:0;border-radius:0;background:none;height:auto}
+.dx .field{padding:0;border:0}
+.dx .dice{align-items:start;flex-wrap:nowrap}
+.dx .card{margin:0}
+.dx .msg{font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.dx .die.rolling{animation:none}}
 </style>
 
 <nav class="nav" aria-label="Secciones">
@@ -190,6 +230,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-block:26px 40px;
     <a href="#mapa">Mapa</a>
     <a href="#turno">Turno</a>
     <a href="#batalla">Batalla</a>
+    <a href="#dados">Dados</a>
     <a href="#ejemplos">Ejemplos</a>
     <a href="#cartas">Cartas</a>
     <a href="#facciones">Facciones</a>
@@ -339,6 +380,47 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-block:26px 40px;
     <div class="card"><h3>Puntos por destruir</h3><p>Quitar un edificio o una ficha enemiga da 1 punto a quien lo hace.</p></div>
     <div class="card"><h3>Excepciones</h3><p>Algunas facciones cambian estas reglas. La Alianza del Bosque, por ejemplo, defiende con guerra de guerrillas y usa el dado mayor.</p></div>
   </div>
+</section>
+
+<!-- DADOS -->
+<section id="dados" class="wrap dx">
+  <div class="sec-head">
+    <p class="eyebrow">Herramienta de mesa</p>
+    <h2>Dados de Root</h2>
+    <p class="lead">Dos dados con caras de 0 a 3. El mayor es del atacante y el menor del defensor. Úsalos cuando no tengas los dados a mano.</p>
+  </div>
+<section class="stage" aria-label="Tirada">
+    <div class="dice" aria-live="polite">
+      <div class="dwrap"><div class="die hi" id="dx-d1"></div><span class="tag" id="dx-t1">Dado mayor</span></div>
+      <div class="dwrap"><div class="die lo" id="dx-d2"></div><span class="tag" id="dx-t2">Dado menor</span></div>
+    </div>
+    <button class="big" id="dx-roll" type="button">Tirar dados</button>
+    <div class="res">
+      <div class="box a"><span class="l">Atacante</span><span class="n" id="dx-ra">–</span><span class="l" id="dx-la">golpes</span></div>
+      <div class="box d"><span class="l">Defensor</span><span class="n" id="dx-rd">–</span><span class="l" id="dx-ld">golpes</span></div>
+    </div>
+    <p class="msg" id="dx-msg">Pulsa el botón o la barra espaciadora.</p>
+  </section>
+
+  <section class="card">
+    <h2>Opciones de la batalla</h2>
+    <label class="opt"><input type="checkbox" id="dx-cap"><span>Limitar por guerreros en el claro</span></label>
+    <div id="dx-caps" hidden>
+      <div class="field"><span>Guerreros del atacante</span><div class="step"><button type="button" data-k="a" data-d="-1" aria-label="Quitar guerrero atacante">−</button><output id="dx-va">3</output><button type="button" data-k="a" data-d="1" aria-label="Añadir guerrero atacante">+</button></div></div>
+      <div class="field"><span>Guerreros del defensor</span><div class="step"><button type="button" data-k="d" data-d="-1" aria-label="Quitar guerrero defensor">−</button><output id="dx-vd">2</output><button type="button" data-k="d" data-d="1" aria-label="Añadir guerrero defensor">+</button></div></div>
+      <p class="hint">Nadie causa más golpes de la tirada que guerreros tiene. Los golpes extra no se limitan.</p>
+    </div>
+    <label class="opt"><input type="checkbox" id="dx-ali"><span>Defiende la Alianza (guerra de guerrillas)</span></label>
+    <p class="hint">Si defiende la Alianza, ella usa el dado mayor y el atacante el menor.</p>
+    <label class="opt"><input type="checkbox" id="dx-ind"><span>Defensor indefenso (sin guerreros)</span></label>
+    <p class="hint">El atacante causa 1 golpe extra. Se suma sin límite de guerreros.</p>
+  </section>
+
+  <section class="card">
+    <h2>Últimas tiradas</h2>
+    <ul class="hist" id="dx-hist"><li><span></span><span class="hint">Aún no hay tiradas.</span><span></span></li></ul>
+    <button class="clear" id="dx-clr" type="button">Borrar historial</button>
+  </section>
 </section>
 
 <!-- EJEMPLOS -->
@@ -778,4 +860,78 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-block:26px 40px;
   });
   $$('#ex svg').forEach(function(v){v.style.cssText='width:100%;height:auto;max-width:100%;background:var(--surface2);border-radius:10px'});
 })();
+  /* ---------- DADOS ---------- */
+  (function(){
+  var $=function(s){return document.querySelector(s)};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st={a:3,d:2},busy=false,hist=[];
+  function rnd(){ // 0..3 uniforme sin sesgo
+    try{var b=new Uint8Array(1);do{crypto.getRandomValues(b)}while(b[0]>=252);return b[0]%4}catch(e){return Math.floor(Math.random()*4)}
+  }
+  function dodeca(){var p=[];for(var i=0;i<12;i++){var a=Math.PI*2*i/12-Math.PI/2;p.push((50+48*Math.cos(a)).toFixed(1)+','+(50+48*Math.sin(a)).toFixed(1))}return p.join(' ')}
+  var DODE=dodeca();
+  function setDie(el,v,role){
+    el.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="'+DODE+'" fill="'+(role?'var(--'+role+')':'var(--muted)')+'" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/></svg><span>'+v+'</span>';
+  }
+  function roles(){return $('#dx-ali').checked?{hi:'def',lo:'atk'}:{hi:'atk',lo:'def'}}
+  function show(v1,v2,final){
+    var hi=Math.max(v1,v2),lo=Math.min(v1,v2),r=roles();
+    setDie($('#dx-d1'),hi,final?r.hi:null);setDie($('#dx-d2'),lo,final?r.lo:null);
+    $('#dx-t1').textContent='Dado mayor'+(final?' · '+(r.hi==='atk'?'atacante':'defensor'):'');
+    $('#dx-t2').textContent='Dado menor'+(final?' · '+(r.lo==='atk'?'atacante':'defensor'):'');
+  }
+  function plural(n,a,b){return n+' '+(n===1?a:b)}
+  function resolve(x,y){
+    var hi=Math.max(x,y),lo=Math.min(x,y),r=roles(),na=r.hi==='atk'?hi:lo,nd=r.hi==='atk'?lo:hi;
+    var ca=na,cd=nd,notes=[];
+    if($('#dx-cap').checked){
+      ca=Math.min(na,st.a);cd=Math.min(nd,st.d);
+      if(ca<na)notes.push('El atacante se limita a '+plural(st.a,'guerrero','guerreros')+'.');
+      if(cd<nd)notes.push('El defensor se limita a '+plural(st.d,'guerrero','guerreros')+'.');
+    }
+    var extra=$('#dx-ind').checked?1:0;
+    if(extra)notes.push('Indefenso: +1 golpe extra al defensor.');
+    return {hi:hi,lo:lo,na:na,nd:nd,a:ca,d:cd+0,extraA:extra,notes:notes};
+  }
+  function render(o){
+    var ta=o.a+o.extraA;
+    $('#dx-ra').textContent=ta;$('#dx-rd').textContent=o.d;
+    $('#dx-la').textContent=ta===1?'golpe':'golpes';$('#dx-ld').textContent=o.d===1?'golpe':'golpes';
+    var base='Tirada '+o.hi+' y '+o.lo+'. ';
+    $('#dx-msg').textContent=base+(o.notes.join(' ')||'Cada golpe elimina una pieza; primero guerreros, luego edificios y fichas.');
+  }
+  function addHist(o){
+    hist.unshift(o);if(hist.length>10)hist.pop();drawHist();
+  }
+  function drawHist(){
+    var ul=$('#dx-hist');ul.innerHTML='';
+    if(!hist.length){ul.innerHTML='<li><span></span><span class="hint">Aún no hay tiradas.</span><span></span></li>';return}
+    hist.forEach(function(o){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="dd">'+o.hi+' · '+o.lo+'</span><span>Atacante '+(o.a+o.extraA)+' · Defensor '+o.d+'</span><span class="dot" style="background:var(--'+(o.a+o.extraA>o.d?'atk':(o.d>o.a+o.extraA?'def':'muted'))+')" title="'+(o.a+o.extraA>o.d?'Gana el atacante':(o.d>o.a+o.extraA?'Gana el defensor':'Empate'))+'"></span>';
+      ul.appendChild(li);
+    });
+  }
+  function roll(){
+    if(busy)return;busy=true;var btn=$('#dx-roll');btn.disabled=true;
+    var x=rnd(),y=rnd(),i=0,n=reduce?0:10;
+    $('#dx-d1').classList.add('rolling');$('#dx-d2').classList.add('rolling');
+    (function tick(){
+      if(i<n){show(rnd(),rnd(),false);i++;setTimeout(tick,70);return}
+      $('#dx-d1').classList.remove('rolling');$('#dx-d2').classList.remove('rolling');
+      show(x,y,true);var o=resolve(x,y);render(o);addHist(o);
+      try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}
+      busy=false;btn.disabled=false;
+    })();
+  }
+  $('#dx-roll').addEventListener('click',roll);
+  $('#dx-cap').addEventListener('change',function(){$('#dx-caps').hidden=!this.checked});
+  $('#dx-ali').addEventListener('change',function(){var v=$('#dx-d1').textContent;if(v&&v!=='?')show(+$('#dx-d1').textContent,+$('#dx-d2').textContent,true)});
+  document.querySelectorAll('.dx .step button').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-k');st[k]=Math.max(0,Math.min(20,st[k]+(+b.getAttribute('data-d'))));$('#dx-v'+k).textContent=st[k];
+  })});
+  $('#dx-clr').addEventListener('click',function(){hist=[];drawHist()});
+  setDie($('#dx-d1'),'?',null);setDie($('#dx-d2'),'?',null);
+})();
+
 </script>
